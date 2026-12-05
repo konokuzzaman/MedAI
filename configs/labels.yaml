@@ -1,0 +1,43 @@
+# Shared chest X-ray label list (the 14 CheXpert observations).
+# Every X-ray dataset is mapped onto these names; unmapped labels are dropped.
+cxr_labels:
+  - No Finding
+  - Enlarged Cardiomediastinum
+  - Cardiomegaly
+  - Lung Opacity
+  - Lung Lesion
+  - Edema
+  - Consolidation
+  - Pneumonia
+  - Atelectasis
+  - Pneumothorax
+  - Pleural Effusion
+  - Pleural Other
+  - Fracture
+  - Support Devices
+
+# Dataset label -> shared label. null means "no matching shared label".
+# Check each mapping against the dataset's documentation before training.
+cxr_label_maps:
+  nih_chestxray14:
+    No Finding: No Finding
+    Cardiomegaly: Cardiomegaly
+    Edema: Edema
+    Consolidation: Consolidation
+    Pneumonia: Pneumonia
+    Atelectasis: Atelectasis
+    Pneumothorax: Pneumothorax
+    Effusion: Pleural Effusion
+    Mass: Lung Lesion
+    Nodule: Lung Lesion
+    Infiltration: Lung Opacity
+    Emphysema: null
+    Fibrosis: null
+    Pleural_Thickening: Pleural Other
+    Hernia: null
+  chexpert: identity
+  mimic_cxr: identity
+  brax: identity
+
+# CheXpert-style uncertain labels (-1): how to treat them during training.
+uncertain_policy: zeros   # options: zeros, ones, ignore

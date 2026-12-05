@@ -1,0 +1,44 @@
+# BRFSS settings. Variable names and codes change between survey years:
+# check every name below against the codebook for the year you download
+# (https://www.cdc.gov/brfss/annual_data/annual_data.htm). Columns missing
+# from your file are skipped with a warning.
+
+# Codes that mean "don't know", "refused" or "not asked"; turned into missing.
+missing_codes: [7, 9, 77, 99, 777, 999]
+
+features:
+  _AGEG5YR: categorical      # age group
+  SEXVAR: categorical        # sex
+  _BMI5: numeric             # BMI x 100
+  SMOKE100: categorical      # smoked 100+ cigarettes
+  _TOTINDA: categorical      # any physical activity
+  _RFHYPE6: categorical      # high blood pressure (name varies by year)
+  _RFCHOL3: categorical      # high cholesterol (name varies by year)
+  GENHLTH: categorical       # general health
+  _INCOMG1: categorical      # income group
+  _EDUCAG: categorical       # education
+  EXERANY2: categorical      # exercise in past 30 days
+  _RFDRHV8: categorical      # heavy drinking (name varies by year)
+
+# Each target: codes meaning "yes" and codes meaning "no". Other codes are dropped.
+targets:
+  diabetes:
+    column: DIABETE4
+    positive: [1]
+    negative: [3]
+  coronary_heart_disease:
+    column: CVDCRHD4
+    positive: [1]
+    negative: [2]
+  stroke:
+    column: CVDSTRK3
+    positive: [1]
+    negative: [2]
+  copd:
+    column: CHCCOPD3
+    positive: [1]
+    negative: [2]
+  asthma:
+    column: ASTHMA3
+    positive: [1]
+    negative: [2]
