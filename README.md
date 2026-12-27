@@ -2,7 +2,7 @@
 
 Multimodal clinical decision support: MedAI ranks likely conditions from whatever inputs a patient has (symptoms, risk factors, labs, ECG, chest X-ray, clinical notes), explains each prediction and reports how confident it is.
 
-> **Research and education prototype. Not for diagnosing or treating real patients.**
+> **Personal project for learning and demonstration. Not for diagnosing or treating real patients.**
 
 ## How it works
 
